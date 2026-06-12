@@ -1,0 +1,1013 @@
+
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vins d'Origen — Celler Artesà · Banyeres del Penedès</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --beige:      #F2EAD8;
+      --cream:      #FAF5EC;
+      --brick:      #9B2B1A;
+      --brick-dark: #6E1D0E;
+      --burgundy:   #3E0F07;
+      --warm-gray:  #8C7B6B;
+      --tan:        #C8B8A2;
+      --text-dark:  #2A1A14;
+      --text-mid:   #5A4035;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(250,245,236,0.96);
+      box-shadow: 0 2px 24px rgba(62,15,7,0.10);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      transition: color 0.4s;
+      text-decoration: none;
+    }
+    nav.scrolled .nav-logo { color: var(--brick-dark); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250,245,236,0.85);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav.scrolled .nav-links a { color: var(--text-mid); }
+    .nav-links a:hover { color: var(--brick); }
+    .nav-cta {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1px solid rgba(250,245,236,0.5);
+      padding: 0.5rem 1.3rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      border-radius: 1px;
+    }
+    nav.scrolled .nav-cta { color: var(--brick); border-color: var(--brick); }
+    .nav-cta:hover { background: var(--brick); color: var(--cream) !important; border-color: var(--brick); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(62,15,7,0.60) 0%, rgba(62,15,7,0.30) 55%, rgba(62,15,7,0.72) 100%),
+        url('https://images.unsplash.com/photo-1474722883778-792e7990302f?w=1600&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 2rem;
+    }
+    .hero-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.9s 0.3s forwards;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 1s 0.55s forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--tan); }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: rgba(250,245,236,0.78);
+      margin: 1.4rem 0 2.8rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 1s 0.8s forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 1s 1.05s forwards;
+    }
+    .btn-primary {
+      background: var(--brick);
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.95rem 2.4rem;
+      text-decoration: none;
+      border-radius: 1px;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--brick-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.93rem 2.4rem;
+      text-decoration: none;
+      border-radius: 1px;
+      border: 1px solid rgba(250,245,236,0.5);
+      transition: background 0.3s, border-color 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { background: rgba(250,245,236,0.1); border-color: var(--cream); transform: translateY(-1px); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 1.5s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(250,245,236,0.5);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(250,245,236,0.5), transparent);
+      animation: scrollPulse 2s 2s infinite;
+    }
+
+    /* ── VID DIVIDER ── */
+    .vine-divider {
+      width: 100%; overflow: hidden; line-height: 0; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vine-divider svg { width: 100%; max-width: 900px; height: 48px; display: block; }
+    .vine-path { stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 1.6s ease; }
+    .vine-path.visible { stroke-dashoffset: 0; }
+
+    /* ── SECTION EYEBROW ── */
+    .section-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--brick);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── NOSALTRES ── */
+    .about { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+    .about-img { position: relative; overflow: hidden; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 6s ease; }
+    .about-img:hover img { transform: scale(1); }
+    .about-img-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(155,43,26,0.18) 0%, transparent 60%); }
+    .about-text { background: var(--beige); padding: 6rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 400; line-height: 1.2; color: var(--text-dark); margin-bottom: 1.6rem; }
+    .about-text h2 em { font-style: italic; color: var(--brick); }
+    .about-text p { font-size: 0.97rem; line-height: 1.85; color: var(--text-mid); margin-bottom: 1rem; }
+    .about-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--tan); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 600; color: var(--brick); line-height: 1; }
+    .stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); margin-top: 0.3rem; }
+
+    /* ── GALLERY STRIP ── */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 300px;
+      overflow: hidden;
+    }
+    .gallery-strip-item { overflow: hidden; position: relative; cursor: pointer; }
+    .gallery-strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
+    .gallery-strip-item:hover img { transform: scale(1.08); }
+    .gallery-strip-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(62,15,7,0);
+      transition: background 0.4s;
+    }
+    .gallery-strip-item:hover::after { background: rgba(62,15,7,0.2); }
+
+    /* ── VINS ── */
+    .wines-section { padding: 7rem 4rem; background: var(--cream); text-align: center; }
+    .wines-section > .section-eyebrow { margin-bottom: 0.8rem; }
+    .wines-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--text-dark); margin-bottom: 0.6rem; }
+    .wines-section .lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: var(--warm-gray); margin-bottom: 4rem; }
+    .wines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+    .wine-card { background: var(--beige); border-radius: 2px; overflow: hidden; cursor: pointer; transition: transform 0.35s ease, box-shadow 0.35s ease; position: relative; }
+    .wine-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(62,15,7,0.14); }
+    .wine-card-img { height: 300px; overflow: hidden; position: relative; }
+    .wine-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .wine-card:hover .wine-card-img img { transform: scale(1.07); }
+    .wine-card-badge { position: absolute; top: 1rem; right: 1rem; background: var(--brick); color: var(--cream); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 1px; }
+    .wine-card-body { padding: 1.8rem 1.8rem 2rem; text-align: left; }
+    .wine-type { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brick); margin-bottom: 0.5rem; }
+    .wine-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.6rem; }
+    .wine-card-body p { font-size: 0.88rem; line-height: 1.7; color: var(--text-mid); margin-bottom: 1.2rem; }
+    .wine-notes { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .note-tag { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--warm-gray); border: 1px solid var(--tan); padding: 0.2rem 0.6rem; border-radius: 50px; }
+
+    /* ── BODEGA ── */
+    .bodega { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+    .bodega-text { background: var(--brick); padding: 6rem 5rem; display: flex; flex-direction: column; justify-content: center; order: 1; }
+    .bodega-text .section-eyebrow { color: var(--tan); }
+    .bodega-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 400; color: var(--cream); line-height: 1.2; margin-bottom: 1.6rem; }
+    .bodega-text p { font-size: 0.97rem; line-height: 1.85; color: rgba(250,245,236,0.82); margin-bottom: 1rem; }
+    .btn-cream { display: inline-block; margin-top: 1.2rem; color: var(--brick); background: var(--cream); font-family: 'Lato', sans-serif; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.9rem 2.2rem; text-decoration: none; border-radius: 1px; transition: all 0.3s; align-self: flex-start; }
+    .btn-cream:hover { background: var(--beige); transform: translateY(-1px); }
+    .bodega-img { position: relative; overflow: hidden; order: 2; }
+    .bodega-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ── RESERVES ── */
+    .reserva-section {
+      padding: 7rem 4rem;
+      background: var(--beige);
+    }
+    .reserva-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .reserva-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+    .reserva-info h2 em { font-style: italic; color: var(--brick); }
+    .reserva-info p { font-size: 0.95rem; line-height: 1.85; color: var(--text-mid); margin-bottom: 1rem; }
+    .reserva-options { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.5rem; }
+    .reserva-option {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.9rem 1.2rem;
+      background: var(--cream);
+      border-radius: 2px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .reserva-option.active { border-color: var(--brick); box-shadow: 0 4px 16px rgba(155,43,26,0.12); }
+    .reserva-option input[type="radio"] { accent-color: var(--brick); }
+    .reserva-option-label { font-size: 0.9rem; color: var(--text-dark); font-weight: 400; }
+    .reserva-option-price { margin-left: auto; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--brick); }
+    .reserva-form { background: var(--cream); padding: 2.5rem; border-radius: 2px; }
+    .reserva-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 400; color: var(--text-dark); margin-bottom: 1.6rem; }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 1.2rem; }
+    .form-group label { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 0.4rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      background: var(--beige);
+      border: 1px solid var(--tan);
+      border-radius: 1px;
+      padding: 0.75rem 1rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      transition: border-color 0.25s;
+      outline: none;
+      resize: vertical;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--brick); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      background: var(--brick);
+      color: var(--cream);
+      border: none;
+      padding: 1rem 2.4rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 1px;
+      transition: background 0.3s, transform 0.2s;
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+    .form-submit:hover { background: var(--brick-dark); transform: translateY(-1px); }
+    .reserva-confirm {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .reserva-confirm.visible { display: block; }
+    .reserva-confirm-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .reserva-confirm h4 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brick); margin-bottom: 0.6rem; }
+    .reserva-confirm p { color: var(--text-mid); font-size: 0.92rem; }
+
+    /* ── MAPA ── */
+    .mapa-section { background: var(--cream); }
+    .mapa-inner { display: grid; grid-template-columns: 1fr 1.6fr; }
+    .mapa-info { padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center; background: var(--burgundy); }
+    .mapa-info .section-eyebrow { color: var(--tan); }
+    .mapa-info h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 400; color: var(--cream); margin-bottom: 1.8rem; line-height: 1.2; }
+    .mapa-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem; }
+    .mapa-detail-icon { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; }
+    .mapa-detail-text strong { display: block; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tan); margin-bottom: 0.2rem; }
+    .mapa-detail-text span { font-size: 0.9rem; color: rgba(250,245,236,0.8); line-height: 1.6; }
+    .mapa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+      background: var(--brick);
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      text-decoration: none;
+      border-radius: 1px;
+      transition: background 0.3s;
+      align-self: flex-start;
+    }
+    .mapa-btn:hover { background: var(--brick-dark); }
+    .mapa-embed { position: relative; min-height: 420px; }
+    .mapa-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── QUOTE BAND ── */
+    .quote-band { background: var(--burgundy); padding: 5rem 4rem; text-align: center; }
+    .quote-band blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 400; color: var(--cream); line-height: 1.4; max-width: 820px; margin: 0 auto 1.4rem; }
+    .quote-band cite { font-family: 'Lato', sans-serif; font-style: normal; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tan); }
+
+    /* ── EXPERIÈNCIES ── */
+    .experiences { padding: 7rem 4rem; background: var(--beige); text-align: center; }
+    .experiences > .section-eyebrow { margin-bottom: 0.8rem; }
+    .experiences h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--text-dark); margin-bottom: 4rem; }
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; max-width: 1050px; margin: 0 auto; }
+    .exp-item { text-align: center; padding: 2.5rem 2rem; background: var(--cream); border-radius: 2px; transition: box-shadow 0.3s; }
+    .exp-item:hover { box-shadow: 0 12px 36px rgba(62,15,7,0.10); }
+    .exp-icon { width: 56px; height: 56px; margin: 0 auto 1.4rem; display: flex; align-items: center; justify-content: center; }
+    .exp-item h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.8rem; }
+    .exp-item p { font-size: 0.9rem; line-height: 1.75; color: var(--text-mid); }
+
+    /* ── CONTACTE ── */
+    .contact-section { padding: 7rem 4rem; background: var(--cream); text-align: center; }
+    .contact-section > .section-eyebrow { margin-bottom: 0.8rem; }
+    .contact-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--text-dark); margin-bottom: 1rem; }
+    .contact-section .lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--warm-gray); margin-bottom: 3.5rem; }
+
+    .contact-cards { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; max-width: 700px; margin: 0 auto 4rem; }
+    .contact-card {
+      flex: 1;
+      min-width: 260px;
+      background: var(--beige);
+      border-radius: 2px;
+      padding: 2.5rem 2rem;
+      cursor: pointer;
+      transition: box-shadow 0.3s, transform 0.3s;
+      border: 2px solid transparent;
+      text-align: center;
+    }
+    .contact-card:hover { box-shadow: 0 12px 36px rgba(62,15,7,0.12); transform: translateY(-4px); }
+    .contact-card.revealed { border-color: var(--brick); }
+    .contact-card-icon { width: 52px; height: 52px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; transition: background 0.3s; }
+    .contact-card.revealed .contact-card-icon { background: var(--brick); }
+    .contact-card-icon svg path, .contact-card-icon svg rect, .contact-card-icon svg circle { transition: stroke 0.3s; }
+    .contact-card.revealed .contact-card-icon svg path,
+    .contact-card.revealed .contact-card-icon svg rect { stroke: var(--cream); }
+    .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.5rem; }
+    .contact-card .click-hint { font-size: 0.75rem; color: var(--warm-gray); letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+    .contact-card .contact-value {
+      font-size: 1rem;
+      color: var(--brick);
+      font-weight: 400;
+      text-decoration: none;
+      display: none;
+      margin-top: 0.6rem;
+      word-break: break-all;
+    }
+    .contact-card.revealed .contact-value { display: block; }
+    .contact-card.revealed .click-hint { display: none; }
+
+    .contact-form-wrap { max-width: 680px; margin: 0 auto; background: var(--beige); padding: 3rem; border-radius: 2px; text-align: left; }
+    .contact-form-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 400; color: var(--text-dark); margin-bottom: 1.8rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group textarea { min-height: 100px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--burgundy); color: rgba(250,245,236,0.65); padding: 4rem 4rem 2.5rem; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(250,245,236,0.12); }
+    .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--cream); font-weight: 400; margin-bottom: 0.8rem; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.75; max-width: 260px; }
+    .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tan); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul a { font-size: 0.88rem; color: rgba(250,245,236,0.65); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--tan); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.78rem; }
+    .footer-socials { display: flex; gap: 1.2rem; }
+    .footer-socials a { width: 34px; height: 34px; border: 1px solid rgba(250,245,236,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(250,245,236,0.55); text-decoration: none; font-size: 0.75rem; transition: all 0.3s; }
+    .footer-socials a:hover { border-color: var(--tan); color: var(--tan); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .about, .bodega, .mapa-inner { grid-template-columns: 1fr; }
+      .about-img { height: 340px; }
+      .about-text, .bodega-text, .mapa-info { padding: 4rem 2rem; }
+      .bodega-img { height: 320px; order: -1; }
+      .mapa-embed { min-height: 300px; }
+      .wines-grid, .exp-grid { grid-template-columns: 1fr; }
+      .wines-section, .experiences, .reserva-section, .contact-section { padding: 5rem 1.5rem; }
+      .reserva-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-strip { grid-template-columns: repeat(2, 1fr); height: 400px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      footer { padding: 3rem 1.5rem 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-cards { flex-direction: column; }
+      .contact-form-wrap { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Vins d'Origen</a>
+    <ul class="nav-links">
+      <li><a href="#nosaltres">Nosaltres</a></li>
+      <li><a href="#vins">Els Nostres Vins</a></li>
+      <li><a href="#bodega">La Bodega</a></li>
+      <li><a href="#reserves">Reserves</a></li>
+      <li><a href="#ubicacio">Com Arribar</a></li>
+    </ul>
+    <a href="#contacte" class="nav-cta">Contacte</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Celler Artesà · Banyeres del Penedès, Catalunya</p>
+      <h1>Vins d'<em>Origen</em></h1>
+      <p class="hero-subtitle">Vi Negre Chapeau — l'expressió pura del Penedès en cada copa.</p>
+      <div class="hero-actions">
+        <a href="#vins" class="btn-primary">Descobreix el Chapeau</a>
+        <a href="#reserves" class="btn-ghost">Fes una Reserva</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Desplaça</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- VID DIVIDER -->
+  <div class="vine-divider" style="background:var(--cream); padding: 1.5rem 0;">
+    <svg viewBox="0 0 900 48" fill="none" xmlns="http://www.w3.org/2000/svg" id="vineSvg">
+      <path class="vine-path" id="vinePath"
+        d="M0,24 C80,24 80,8 160,8 C240,8 240,40 320,40 C400,40 400,8 480,8 C560,8 560,40 640,40 C720,40 720,8 800,8 C860,8 880,24 900,24"
+        stroke="#C8B8A2" stroke-width="1.5" fill="none"/>
+      <circle cx="160" cy="8" r="3.5" fill="#9B2B1A" opacity="0.6"/>
+      <circle cx="320" cy="40" r="3.5" fill="#9B2B1A" opacity="0.6"/>
+      <circle cx="480" cy="8" r="3.5" fill="#9B2B1A" opacity="0.6"/>
+      <circle cx="640" cy="40" r="3.5" fill="#9B2B1A" opacity="0.6"/>
+      <circle cx="800" cy="8" r="3.5" fill="#9B2B1A" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <!-- NOSALTRES -->
+  <section class="about" id="nosaltres">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?w=900&q=80" alt="Vinyes de Banyeres del Penedès" loading="lazy" />
+      <div class="about-img-overlay"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-eyebrow reveal">La Nostra Història</p>
+      <h2 class="reveal reveal-delay-1">Arrels a <em>Banyeres del Penedès</em></h2>
+      <p class="reveal reveal-delay-2">Vins d'Origen neix a les vinyes de Banyeres del Penedès, on el terreny calcari i el microclima mediterrani creen les condicions perfectes per al vi blanc d'alta qualitat. El nostre celler familiar porta dècades treballant la terra amb respecte i passió.</p>
+      <p class="reveal reveal-delay-2">La nostra seu es troba al cor de Banyeres del Penedès, un poble del Baix Penedès amb una llarga tradició vitivinícola. Cada raïm que recollim porta l'empremta d'aquest territori únic.</p>
+      <div class="about-stats reveal reveal-delay-3">
+        <div>
+          <div class="stat-num">1,8</div>
+          <div class="stat-label">Hectàrees</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Vi Negre</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Generacions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <div class="gallery-strip">
+    <div class="gallery-strip-item">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Ampolles de vi blanc" loading="lazy" />
+    </div>
+    <div class="gallery-strip-item">
+      <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80" alt="Camps de raïm al Penedès" loading="lazy" />
+    </div>
+    <div class="gallery-strip-item">
+      <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600&q=80" alt="Raïm blanc collita" loading="lazy" />
+    </div>
+  </div>
+
+  <!-- VINS -->
+  <section class="wines-section" id="vins">
+    <p class="section-eyebrow reveal">La Nostra Estrella</p>
+    <h2 class="reveal">Chapeau — Vi Negre</h2>
+    <p class="lead reveal">Un sol vi, una expressió autèntica del territori.</p>
+
+    <div class="wines-grid">
+      <div class="wine-card reveal">
+        <div class="wine-card-img">
+          <img src="https://cdn.phototourl.com/free/2026-06-11-159bee5d-df71-49a9-9040-0bf3a2fd7719.png" alt="Chapeau Vi Blanc Jove" loading="lazy">
+          <span class="wine-card-badge">Jove</span>
+        </div>
+        <div class="wine-card-body">
+          <p class="wine-type">Vi Negre · DO Penedès</p>
+          <h3>Chapeau Jove 2023</h3>
+          <p>Xarel·lo i Macabeu de vinyes joves a Banyeres del Penedès. Fresc, lleuger i amb una acidesa vibrant. Perfecte per a aperitius i mariscs.</p>
+          <div class="wine-notes">
+            <span class="note-tag">Cítric</span>
+            <span class="note-tag">Floral</span>
+            <span class="note-tag">Fresc</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wine-card reveal reveal-delay-1">
+        <div class="wine-card-img">
+          <img src="https://cdn.phototourl.com/free/2026-06-11-8e7dcb40-e0a6-4846-be9a-b5df79eddd74.png" alt="Chapeau Criança Vi Blanc" loading="lazy">
+          <span class="wine-card-badge">Criança</span>
+        </div>
+        <div class="wine-card-body">
+          <p class="wine-type">Vi nEGRE · DO Penedès</p>
+          <h3>Chapeau Criança 2021</h3>
+          <p>Fermentat en àmfora de fang durant 6 mesos. Xarel·lo de vinyes velles que aporta cos, textura i una mineralitat característica del sòl calcari.</p>
+          <div class="wine-notes">
+            <span class="note-tag">Mineral</span>
+            <span class="note-tag">Mel</span>
+            <span class="note-tag">Fruita blanca</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wine-card reveal reveal-delay-2">
+        <div class="wine-card-img">
+          <img src="https://cdn.phototourl.com/free/2026-06-11-c5da2116-c3b7-485d-805b-6eef766319e6.png" alt="Chapeau Reserva Vi Blanc" loading="lazy">
+          <span class="wine-card-badge">Edició Limitada</span>
+        </div>
+        <div class="wine-card-body">
+          <p class="wine-type">VI NEGRE · DO PENEDÈS</p>
+          <h3>Chapeau Reserva 2019</h3>
+          <p>La cima de la nostra elaboració. Xarel·lo centenari amb criança de 12 mesos en roure. Complex, untuós i amb un final interminable. Només 1.200 ampolles.</p>
+          <div class="wine-notes">
+            <span class="note-tag">Torrat</span>
+            <span class="note-tag">Vainilla</span>
+            <span class="note-tag">Frutos secs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODEGA -->
+  <section class="bodega" id="bodega">
+    <div class="bodega-text">
+      <p class="section-eyebrow reveal">La Bodega</p>
+      <h2 class="reveal">On neix<br>el Chapeau</h2>
+      <p class="reveal reveal-delay-1">La nostra bodega de Banyeres del Penedès combina tecnologia de temperatura controlada amb les tècniques artesanes tradicionals. Cada partida de Chapeau rep una atenció individualitzada.</p>
+      <p class="reveal reveal-delay-1">Les vinyes de Banyeres del Penedès, al voltant del celler, ens permeten recollir el raïm a la seva maduresa òptima i processar-lo en hores, preservant tota la frescor aromàtica. I obviament, el nom vindrà de la nostra professora Sara Chapela.</p>
+      <a href="#reserves" class="btn-cream reveal reveal-delay-2">Visita la Bodega</a>
+    </div>
+    <div class="bodega-img">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&q=80" alt="Bodega Vins d'Origen Banyeres del Penedès" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- QUOTE BAND -->
+  <div class="quote-band">
+    <blockquote class="reveal">"Chapeau és la nostra manera de dir gràcies a la terra de Banyeres que, any rere any, ens regala el millor."</blockquote>
+    <cite class="reveal">— Vins d'Origen, Banyeres del Penedès</cite>
+  </div>
+
+  <!-- EXPERIÈNCIES -->
+  <section class="experiences" id="experiencies">
+    <p class="section-eyebrow reveal">Viu el Vi</p>
+    <h2 class="reveal">Experiències a la Finca</h2>
+    <div class="exp-grid">
+      <div class="exp-item reveal">
+        <div class="exp-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="21" stroke="#9B2B1A" stroke-width="1.2"/>
+            <path d="M14 28 C14 20 22 14 22 14 C22 14 30 20 30 28" stroke="#9B2B1A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M19 28 C19 23 22 20 22 20 C22 20 25 23 25 28" stroke="#C8B8A2" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Visita a les Vinyes</h3>
+        <p>Recorre les vinyes de Banyeres del Penedès amb el nostre enòleg. Aprèn com el terroir s'expressa en cada cep de Xarel·lo. Dissabtes i diumenges.</p>
+      </div>
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="21" stroke="#9B2B1A" stroke-width="1.2"/>
+            <path d="M16 32 L16 20 Q16 16 20 16 L24 16 Q28 16 28 20 L28 26 Q28 30 22 30 L22 32" stroke="#9B2B1A" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="18" y1="32" x2="26" y2="32" stroke="#C8B8A2" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Tast del Chapeau</h3>
+        <p>Degusta les tres edicions del Chapeau acompanyades de productes locals del Penedès. Una experiència vertical per descobrir l'evolució del vi negre.</p>
+      </div>
+      <div class="exp-item reveal reveal-delay-2">
+        <div class="exp-icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="21" stroke="#9B2B1A" stroke-width="1.2"/>
+            <rect x="14" y="18" width="16" height="12" rx="1" stroke="#9B2B1A" stroke-width="1.4" fill="none"/>
+            <path d="M18 18 L18 15 Q18 13 22 13 Q26 13 26 15 L26 18" stroke="#C8B8A2" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Collita Participativa</h3>
+        <p>Cada setembre, viu la collita en primera persona a Banyeres del Penedès. Recull el raïm, participa en el premsat i emporta't una ampolla amb el teu nom.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVES -->
+  <section class="reserva-section" id="reserves">
+    <div class="reserva-inner">
+      <div class="reserva-info">
+        <p class="section-eyebrow reveal">Reserves</p>
+        <h2 class="reveal">Reserva la teva <em>experiència</em></h2>
+        <p class="reveal reveal-delay-1">Totes les visites es fan en grups reduïts per garantir una experiència personalitzada. Et recomanem reservar amb almenys 48 hores d'antelació.</p>
+        <p class="reveal reveal-delay-1">Les reserves es confirmen per correu electrònic en un màxim de 24 hores. Per a grups de més de 10 persones, contacta'ns directament.</p>
+        <div class="reserva-options reveal reveal-delay-2">
+          <label class="reserva-option active">
+            <input type="radio" name="tipus" value="visita" checked onchange="selectOption(this)"/>
+            <span class="reserva-option-label"> Visita a les Vinyes</span>
+            <span class="reserva-option-price">15€/pers.</span>
+          </label>
+          <label class="reserva-option">
+            <input type="radio" name="tipus" value="tast" onchange="selectOption(this)"/>
+            <span class="reserva-option-label"> Tast del Chapeau</span>
+            <span class="reserva-option-price">25€/pers.</span>
+          </label>
+          <label class="reserva-option">
+            <input type="radio" name="tipus" value="collita" onchange="selectOption(this)"/>
+            <span class="reserva-option-label"> Collita Participativa</span>
+            <span class="reserva-option-price">45€/pers.</span>
+          </label>
+        </div>
+      </div>
+      <div class="reserva-form reveal reveal-delay-1">
+        <div id="reservaForm">
+          <h3>Completa la teva reserva</h3>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" id="res-nom" placeholder="El teu nom" />
+            </div>
+            <div class="form-group">
+              <label>Cognoms</label>
+              <input type="text" id="res-cognom" placeholder="Els teus cognoms" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Correu electrònic</label>
+            <input type="email" id="res-email" placeholder="correu@exemple.com" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Data desitjada</label>
+              <input type="date" id="res-data" />
+            </div>
+            <div class="form-group">
+              <label>Nombre de persones</label>
+              <input type="text" id="res-cognom" placeholder="Nombre de persones" />
+          <div class="form-group">
+            <label>Comentaris o al·lèrgies</label>
+            <textarea id="res-notes" placeholder="Algun requeriment especial?"></textarea>
+          </div>
+          <button class="form-submit" onclick="enviarReserva()">Confirmar Reserva</button>
+        </div>
+        <div class="reserva-confirm" id="reservaConfirm">
+          <div class="reserva-confirm-icon">🥂</div>
+          <h4>Reserva enviada!</h4>
+          <p>Hem rebut la teva sol·licitud. Et confirmarem per correu electrònic en les properes 24 hores. Fins aviat a Banyeres del Penedès!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA / UBICACIÓ -->
+  <section class="mapa-section" id="ubicacio">
+    <div class="mapa-inner">
+      <div class="mapa-info">
+        <p class="section-eyebrow reveal">Com Arribar</p>
+        <h2 class="reveal">Ens trobaràs a Banyeres del Penedès</h2>
+        <div class="mapa-detail reveal reveal-delay-1">
+          <svg class="mapa-detail-icon" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1C6.24 1 4 3.24 4 6c0 4 5 11 5 11s5-7 5-11c0-2.76-2.24-5-5-5z" stroke="#C8B8A2" stroke-width="1.2" fill="none"/>
+            <circle cx="9" cy="6" r="1.5" fill="#C8B8A2"/>
+          </svg>
+          <div class="mapa-detail-text">
+            <strong>Adreça del Celler</strong>
+            <span>Carrer del Celler, s/n<br>43716 Banyeres del Penedès<br>Baix Penedès, Catalunya</span>
+          </div>
+        </div>
+        <div class="mapa-detail reveal reveal-delay-1">
+          <svg class="mapa-detail-icon" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1C6.24 1 4 3.24 4 6c0 4 5 11 5 11s5-7 5-11c0-2.76-2.24-5-5-5z" stroke="#C8B8A2" stroke-width="1.2" fill="none"/>
+            <circle cx="9" cy="6" r="1.5" fill="#C8B8A2"/>
+          </svg>
+          <div class="mapa-detail-text">
+            <strong>Vinyes</strong>
+            <span>Banyeres del Penedès<br>(voltants del celler)</span>
+          </div>
+        </div>
+        <div class="mapa-detail reveal reveal-delay-2">
+          <svg class="mapa-detail-icon" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="7" stroke="#C8B8A2" stroke-width="1.2" fill="none"/>
+            <path d="M9 5v4l2.5 2.5" stroke="#C8B8A2" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <div class="mapa-detail-text">
+            <strong>Horari Visites</strong>
+            <span>Dilluns–Divendres: 9h–18h<br>Dissabte–Diumenge: 10h–17h</span>
+          </div>
+        </div>
+        <a class="mapa-btn reveal reveal-delay-3"
+           href="https://www.google.com/maps/search/Banyeres+del+Pened%C3%A8s,+Tarragona" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+            <circle cx="8" cy="6" r="1.5" fill="currentColor"/>
+          </svg>
+          Obrir a Google Maps
+        </a>
+      </div>
+      <div class="mapa-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12094.5!2d1.5498!3d41.2255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a48d5b6e3f3f3f%3A0x400fef2e5b3e4e0!2sBanyeres%20del%20Pened%C3%A8s%2C%20Tarragona!5e0!3m2!1sca!2ses!4v1700000000000"
+          width="100%" height="100%" style="border:0; min-height:420px;"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicació Vins d'Origen — Banyeres del Penedès">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTE -->
+  <section class="contact-section" id="contacte">
+    <p class="section-eyebrow reveal">Contacte</p>
+    <h2 class="reveal">Parla amb nosaltres</h2>
+    <p class="lead reveal">Fes clic per veure el nostre telèfon o correu electrònic.</p>
+
+    <div class="contact-cards">
+      <div class="contact-card reveal" id="cardTelefon" onclick="revealContact('cardTelefon')">
+        <div class="contact-card-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M4 4h3.5l2 5L7.5 11s2 3.5 4 4l1.5-2 5 2V18.5C18 18.5 3 19.5 4 4z" stroke="#9B2B1A" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Telèfon</h3>
+        <p class="click-hint">+34 915 555 555</p>
+        <a class="contact-value" href="tel:+34977610234">+34 977 61 02 34</a>
+      </div>
+      <div class="contact-card reveal reveal-delay-1" id="cardCorreu" onclick="revealContact('cardCorreu')">
+        <div class="contact-card-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="2" y="5" width="18" height="13" rx="1.5" stroke="#9B2B1A" stroke-width="1.3" fill="none"/>
+            <path d="M2 6.5l9 6.5 9-6.5" stroke="#9B2B1A" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <h3>Correu Electrònic</h3>
+        <p class="click-hint">vinsorigen@gmail.com</p>
+        <a class="contact-value" href="mailto:hola@vinsdorigen.cat">hola@vinsdorigen.cat</a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal">
+      <h3>Envia'ns un missatge</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="El teu nom" />
+        </div>
+        <div class="form-group">
+          <label>Correu electrònic</label>
+          <input type="email" placeholder="correu@exemple.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Motiu de la consulta</label>
+        <select>
+          <option value="">Selecciona una opció…</option>
+          <option>Compra del Chapeau</option>
+          <option>Visita a la bodega</option>
+          <option>Tast comentat</option>
+          <option>Collita participativa</option>
+          <option>Altra consulta</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Missatge</label>
+        <textarea placeholder="Explica'ns en què et podem ajudar…"></textarea>
+      </div>
+      <button class="form-submit">Enviar missatge</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Vins d'Origen</h3>
+        <p>Celler familiar a Banyeres del Penedès, elaborant Chapeau amb les vinyes del municipi des de fa tres generacions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegació</h4>
+        <ul>
+          <li><a href="#nosaltres">Nosaltres</a></li>
+          <li><a href="#vins">Chapeau</a></li>
+          <li><a href="#bodega">La Bodega</a></li>
+          <li><a href="#reserves">Reserves</a></li>
+          <li><a href="#ubicacio">Com Arribar</a></li>
+          <li><a href="#contacte">Contacte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Chapeau</h4>
+        <ul>
+          <li><a href="#">Jove 2023</a></li>
+          <li><a href="#">Criança 2021</a></li>
+          <li><a href="#">Reserva 2019</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Avís legal</a></li>
+          <li><a href="#">Privacitat</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Vins d'Origen · Banyeres del Penedès · El consum responsable d'alcohol és essencial per a la salut.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Pinterest">PT</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hero BG animation
+    window.addEventListener('load', () => {
+      document.getElementById('heroBg').classList.add('loaded');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.10 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Vine path animation
+    const vinePath = document.getElementById('vinePath');
+    const vineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { vinePath.classList.add('visible'); vineObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.5 });
+    vineObserver.observe(document.getElementById('vineSvg'));
+
+    // Reserva option selector
+    function selectOption(radio) {
+      document.querySelectorAll('.reserva-option').forEach(o => o.classList.remove('active'));
+      radio.closest('.reserva-option').classList.add('active');
+    }
+
+    // Enviar reserva (simulació)
+    function enviarReserva() {
+      const nom = document.getElementById('res-nom').value.trim();
+      const email = document.getElementById('res-email').value.trim();
+      if (!nom || !email) { alert('Si us plau, omple el nom i el correu electrònic.'); return; }
+      document.getElementById('reservaForm').style.display = 'none';
+      const confirm = document.getElementById('reservaConfirm');
+      confirm.classList.add('visible');
+    }
+
+    // Reveal contacte al clic
+    function revealContact(cardId) {
+      const card = document.getElementById(cardId);
+      card.classList.toggle('revealed');
+    }
+
+    // Reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
